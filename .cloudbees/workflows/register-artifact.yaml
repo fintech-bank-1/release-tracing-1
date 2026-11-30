@@ -1,0 +1,20 @@
+apiVersion: automation.cloudbees.io/v1alpha1
+kind: workflow
+name: register-artifact
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+jobs:
+  build:
+    steps:
+      - name: Register artifact version
+        uses: cloudbees-io/register-build-artifact@v2
+        with:
+          name: release-tracing-1
+          version: 1.0.${{ cloudbees.run_number }}
+          url: docker.io/fintech-bank-1/release-tracing-1:1.0.${{ cloudbees.run_number }}
+          type: docker
